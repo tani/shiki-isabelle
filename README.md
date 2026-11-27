@@ -24,6 +24,9 @@ Unicode (`∀`, `‹…›`) is highlighted the same way.
 
 ## API
 
+The package is plain JavaScript with TypeScript declarations (`types/`,
+generated from the JSDoc), so every export below is typed in TypeScript.
+
 ### `isabelle`
 
 A Shiki `LanguageRegistration` for Isabelle theory files: outer syntax
@@ -107,6 +110,7 @@ npm run lint                  # oxlint via vp lint
 npm run format                # oxfmt via vp fmt (writes files)
 npm run generate:symbols      # refresh src/symbols.js from the Isabelle mirror
 npm run build:grammar         # regenerate syntaxes/isabelle.tmLanguage.json
+npm run build:types           # emit types/*.d.ts from the JSDoc (also runs on prepare)
 ```
 
 The grammar is written in `grammar/isabelle.js`, which builds its symbol

@@ -1,6 +1,6 @@
 {
   "name": "shiki-isabelle",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Isabelle/HOL syntax highlighting and Unicode symbol rendering for Shiki",
   "keywords": [
     "isabelle",
@@ -13,14 +13,22 @@
   "files": [
     "src",
     "NOTICE",
-    "syntaxes"
+    "syntaxes",
+    "types"
   ],
   "type": "module",
   "sideEffects": false,
   "main": "./src/index.js",
+  "types": "./types/index.d.ts",
   "exports": {
-    ".": "./src/index.js",
-    "./symbols": "./src/symbols.js",
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./symbols": {
+      "types": "./types/symbols.d.ts",
+      "default": "./src/symbols.js"
+    },
     "./tmLanguage.json": "./syntaxes/isabelle.tmLanguage.json",
     "./style.css": "./src/style.css"
   },
@@ -31,11 +39,14 @@
     "generate:symbols": "node scripts/generate-symbols.js",
     "lint": "vp lint",
     "format": "vp fmt",
-    "build:grammar": "node scripts/build-grammar.js"
+    "build:grammar": "node scripts/build-grammar.js",
+    "build:types": "tsrs -p tsconfig.types.json",
+    "prepare": "npm run build:types"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "shiki": "^4.6.0",
+    "tsrs": "7.1.0-beta.tsrs4",
     "vite-plus": "^1.8.0"
   },
   "peerDependencies": {
