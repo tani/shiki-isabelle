@@ -21,7 +21,8 @@
   "exports": {
     ".": "./src/index.js",
     "./symbols": "./src/symbols.js",
-    "./tmLanguage.json": "./syntaxes/isabelle.tmLanguage.json"
+    "./tmLanguage.json": "./syntaxes/isabelle.tmLanguage.json",
+    "./style.css": "./src/style.css"
   },
   "scripts": {
     "test": "vp test",

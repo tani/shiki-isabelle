@@ -37,12 +37,49 @@ JavaScript regex engine.
 
 | Option      | Default                       |                                                                                                                                                                                                                                            |
 | ----------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `mode`      | `'replace'`                   | `'replace'` replaces the token text with Unicode. `'overlay'` keeps the Isabelle source as the text and draws Unicode over it with CSS (see below).                                                                                        |
 | `scripts`   | `'unicode'`                   | `'unicode'` renders `\<^sub>`/`\<^sup>` and `\<^bsub>…\<^esub>`/`\<^bsup>…\<^esup>` with Unicode sub/superscripts, falling back to Isabelle's glyphs (`⇩`, `⇧`, `⇘…⇙`, `⇗…⇖`) when a character has none. `'glyph'` always uses the glyphs. |
 | `overrides` | `{}`                          | Renderings keyed by symbol name, e.g. `{ open: '⟨', close: '⟩' }`.                                                                                                                                                                         |
 | `langs`     | `['isabelle', 'isar', 'thy']` | Languages the transformer applies to.                                                                                                                                                                                                      |
 
 Token `offset`s still refer to the original source, so offset-based
 decorations should be computed against the ASCII text.
+
+#### Overlay mode: Unicode on screen, Isabelle source on copy
+
+```js
+import 'shiki-isabelle/style.css';
+
+highlighter.codeToHtml(code, {
+  lang: 'isabelle',
+  theme: 'github-light',
+  transformers: [transformerIsabelleSymbols({ mode: 'overlay' })],
+});
+```
+
+Each symbol is emitted as
+
+```html
+<span class="isabelle-symbol" data-display="⟶"
+  ><span class="isabelle-source">\<longrightarrow></span></span
+>
+```
+
+and the stylesheet draws `data-display` while the source text stays in the
+document, transparent and clipped to the glyph. Selecting highlights the
+symbol, and copying yields `\<longrightarrow>` — no JavaScript involved. Without the stylesheet the
+Isabelle source is shown unchanged.
+
+Symbols use a proportional math font, so wide glyphs such as `⟶` and `⟹` get
+their natural width as in Isabelle/jEdit instead of being squeezed into one
+monospace cell. Customise with CSS variables:
+
+| Variable                          | Default                                                                              |
+| --------------------------------- | ------------------------------------------------------------------------------------ |
+| `--isabelle-symbol-font`          | `'Isabelle DejaVu Sans Mono', 'STIX Two Math', 'Cambria Math', 'DejaVu Sans', serif` |
+| `--isabelle-selection-background` | `Highlight`                                                                          |
+
+Screen readers read the Isabelle source (`\<forall>`), not the symbol.
 
 ### `isabelleToUnicode(text, options?)` / `unicodeToIsabelle(text)`
 

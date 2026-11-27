@@ -7,6 +7,15 @@ import { createOnigurumaEngine } from 'shiki/engine/oniguruma';
 import githubDark from 'shiki/themes/github-dark.mjs';
 import { isabelle, transformerIsabelleSymbols } from '../src/index.js';
 
+/** @param {string} text */
+const decode = (text) =>
+  text
+    .replaceAll('&#x3C;', '<')
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#x27;', "'")
+    .replaceAll('&#x26;', '&')
+    .replaceAll('&amp;', '&');
+
 const fixture = await readFile(new URL('./fixtures/Example.thy', import.meta.url), 'utf8');
 
 const engines = {
@@ -142,6 +151,24 @@ for (const [engineName, engine] of Object.entries(engines)) {
     const ijColor = before.flat().find((token) => token.content === 'ij')?.color;
     assert.ok(ijColor);
     assert.match(html, new RegExp(`<span style="color:${ijColor}">ᵢⱼ</span>`, 'i'));
+  });
+
+  test(`[${engineName}] overlay mode keeps the source as the text content`, () => {
+    const html = highlighter.codeToHtml(fixture, {
+      lang: 'isabelle',
+      theme: 'github-dark',
+      transformers: [transformerIsabelleSymbols({ mode: 'overlay' })],
+    });
+    // What a browser copies: the text nodes, i.e. the original source.
+    assert.equal(decode(html.replace(/<[^>]+>/g, '')), fixture);
+    const displays = [...html.matchAll(/data-display="([^"]*)"/g)].map((match) => match[1]);
+    assert.ok(displays.includes('⟹'));
+    assert.ok(displays.includes('₁'));
+    assert.ok(displays.includes('ᵢⱼ'), 'a whole \\<^bsub>…\\<^esub> block is one symbol');
+    assert.match(
+      html,
+      /<span class="isabelle-symbol" data-display="∀" style="color:[^"]+"><span class="isabelle-source">\\&#x3C;forall><\/span><\/span>/,
+    );
   });
 
   test(`[${engineName}] transformer ignores other languages`, async () => {

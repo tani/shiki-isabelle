@@ -30,6 +30,9 @@ import { symbols } from './symbols.js';
  * @property {number} end Source end offset (exclusive).
  * @property {string} text Rendered text.
  * @property {boolean} literal Whether `text` equals the source slice.
+ * @property {number} group Start offset of the construct the segment belongs
+ *   to. Segments rendered from one construct (`x\<^sub>1`'s `\<^sub>1`, a whole
+ *   `\<^bsub>…\<^esub>` block) share it; any other segment has its own.
  */
 
 const SUBSCRIPTS = toMap(
@@ -117,7 +120,7 @@ export function scanSymbols(text, options = {}) {
     if (!symbol) {
       const next = text.indexOf(SYMBOL_START, pos + 1);
       const end = next === -1 ? text.length : next;
-      segments.push({ start: pos, end, text: text.slice(pos, end), literal: true });
+      segments.push({ start: pos, end, text: text.slice(pos, end), literal: true, group: pos });
       pos = end;
       continue;
     }
@@ -128,9 +131,10 @@ export function scanSymbols(text, options = {}) {
         ? scriptBlock(symbol.end, control.table, control.close)
         : scriptAtom(symbol.end, control.table);
       if (scripted) {
+        const group = pos;
         segments.push(
-          { start: pos, end: symbol.end, text: '', literal: false },
-          ...scripted.segments,
+          { start: pos, end: symbol.end, text: '', literal: false, group },
+          ...scripted.segments.map((segment) => ({ ...segment, group })),
         );
         pos = scripted.end;
         continue;
@@ -140,8 +144,14 @@ export function scanSymbols(text, options = {}) {
     const code = render(symbol.name);
     segments.push(
       code === undefined
-        ? { start: pos, end: symbol.end, text: text.slice(pos, symbol.end), literal: true }
-        : { start: pos, end: symbol.end, text: code, literal: false },
+        ? {
+            start: pos,
+            end: symbol.end,
+            text: text.slice(pos, symbol.end),
+            literal: true,
+            group: pos,
+          }
+        : { start: pos, end: symbol.end, text: code, literal: false, group: pos },
     );
     pos = symbol.end;
   }
@@ -156,7 +166,10 @@ export function scanSymbols(text, options = {}) {
     const atom = atomAt(pos);
     const scripted = atom && table.get(atom.text);
     return atom && scripted
-      ? { segments: [{ start: pos, end: atom.end, text: scripted, literal: false }], end: atom.end }
+      ? {
+          segments: [{ start: pos, end: atom.end, text: scripted, literal: false, group: pos }],
+          end: atom.end,
+        }
       : undefined;
   }
 
@@ -175,7 +188,7 @@ export function scanSymbols(text, options = {}) {
     while (pos < text.length) {
       const symbol = symbolAt(pos);
       if (symbol?.name === close) {
-        inner.push({ start: pos, end: symbol.end, text: '', literal: false });
+        inner.push({ start: pos, end: symbol.end, text: '', literal: false, group: pos });
         return { segments: inner, end: symbol.end };
       }
       const scripted = scriptAtom(pos, table);

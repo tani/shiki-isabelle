@@ -1,0 +1,52 @@
+/*
+ * Stylesheet for transformerIsabelleSymbols({ mode: 'overlay' }).
+ *
+ * Each symbol is rendered as
+ *   <span class="isabelle-symbol" data-display="⟶"><span class="isabelle-source">\<longrightarrow></span></span>
+ * The Unicode rendering is drawn by ::before, which is never selected or
+ * copied. The source text lies on top of it, transparent and clipped to the
+ * glyph's box, so selecting highlights the symbol and copying yields
+ * `\<longrightarrow>`.
+ *
+ * Symbols use a non-monospace font so that wide glyphs such as ⟶ and ⟹ keep
+ * their natural width, as in Isabelle/jEdit. Override with
+ * --isabelle-symbol-font.
+ */
+
+.isabelle-symbol {
+  position: relative;
+  font-family: var(
+    --isabelle-symbol-font,
+    'Isabelle DejaVu Sans Mono',
+    'STIX Two Math',
+    'Cambria Math',
+    'DejaVu Sans',
+    serif
+  );
+}
+
+.isabelle-symbol::before {
+  content: attr(data-display);
+  /* Above the selection highlight of the source text. */
+  position: relative;
+  z-index: 1;
+}
+
+/* `!important` because Shiki's documented dual-theme CSS
+   (`.shiki span { color: var(--shiki-dark) !important; background-color: … }`)
+   also matches this span and would make the source visible over the glyph. */
+.isabelle-source {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  white-space: pre;
+  color: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Keep the source invisible while selected. A custom ::selection drops the
+   browser's default highlight, so set the background explicitly. */
+.isabelle-source::selection {
+  color: transparent !important;
+  background-color: var(--isabelle-selection-background, Highlight) !important;
+}
