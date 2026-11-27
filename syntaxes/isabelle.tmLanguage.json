@@ -1,0 +1,720 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Isabelle",
+  "scopeName": "source.isabelle",
+  "fileTypes": [
+    "thy"
+  ],
+  "patterns": [
+    {
+      "include": "#outer"
+    }
+  ],
+  "repository": {
+    "outer": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#formal-comment"
+        },
+        {
+          "include": "#document"
+        },
+        {
+          "include": "#ml"
+        },
+        {
+          "include": "#theory-header"
+        },
+        {
+          "include": "#theory-imports"
+        },
+        {
+          "include": "#named-command"
+        },
+        {
+          "include": "#fact-label"
+        },
+        {
+          "include": "#proof-method"
+        },
+        {
+          "name": "keyword.control.theory.isabelle",
+          "match": "(?<![\\w'.])(?:theory|imports|keywords|abbrevs|begin|end)(?![\\w'])"
+        },
+        {
+          "name": "storage.type.definition.isabelle",
+          "match": "(?<![\\w'.])(?:definition|abbreviation|fun|function|primrec|primcorec|corec|partial_function|datatype|codatatype|nominal_datatype|record|typedef|type_synonym|typedecl|consts|axiomatization|inductive|inductive_set|coinductive|coinductive_set|lift_definition|quotient_type|quotient_definition|free_constructors|locale|class|context|bundle|open_bundle|instantiation|overloading|specification|method|experiment)(?![\\w'])"
+        },
+        {
+          "name": "keyword.control.proof.isabelle",
+          "match": "(?<![\\w'.])(?:proof|qed|by|apply|apply_end|done|using|unfolding|with|from|then|hence|thus|have|show|obtain|fix|assume|presume|define|let|note|moreover|ultimately|also|finally|next|case|consider|subgoal|defer|prefer|back|guess|interpret|supply|write|focus)(?![\\w'])"
+        },
+        {
+          "name": "invalid.deprecated.proof.isabelle",
+          "match": "(?<![\\w'.])(?:sorry|oops)(?![\\w'])"
+        },
+        {
+          "name": "keyword.other.command.isabelle",
+          "match": "(?<![\\w'.])(?:lemma|theorem|corollary|proposition|schematic_goal|lemmas|theorems|named_theorems|interpretation|global_interpretation|sublocale|instance|subclass|termination|declare|notation|no_notation|syntax|no_syntax|translations|no_translations|type_notation|no_type_notation|unbundle|include|including|hide_const|hide_type|hide_fact|hide_class|value|term|typ|thm|prop|find_theorems|find_consts|print_theorems|print_cases|print_statement|export_code|code_printing|code_identifier|code_datatype|code_reserved|setup_lifting|nitpick|nitpick_params|sledgehammer|sledgehammer_params|quickcheck|quickcheck_params|nunchaku|try|try0|export_generated_files|generate_file|qualified|private)(?![\\w'])"
+        },
+        {
+          "include": "#outer-type"
+        },
+        {
+          "include": "#outer-bare-type"
+        },
+        {
+          "name": "keyword.other.minor.isabelle",
+          "match": "(?<![\\w'.])(?:and|assumes|shows|fixes|obtains|where|for|is|if|in|at|defines|notes|constrains|overloaded|morphisms|binds|monos|rewrites|opening|when|structure|infix|infixl|infixr|output|pervasive|open|arbitrary|rule|premises|avoids|parametric|unchecked)(?![\\w'])"
+        },
+        {
+          "include": "#attributes"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#term-cartouche"
+        },
+        {
+          "include": "#control-symbol"
+        },
+        {
+          "name": "keyword.control.proof.isabelle",
+          "match": "(?<![.])\\.{1,2}(?![.])"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#type-variable"
+        },
+        {
+          "include": "#schematic-variable"
+        },
+        {
+          "include": "#symbol"
+        },
+        {
+          "name": "keyword.operator.isabelle",
+          "match": "[|=:*+-]|::"
+        }
+      ]
+    },
+    "comment": {
+      "name": "comment.block.isabelle",
+      "begin": "\\(\\*",
+      "end": "\\*\\)",
+      "patterns": [
+        {
+          "include": "#comment"
+        }
+      ]
+    },
+    "formal-comment": {
+      "name": "comment.line.formal.isabelle",
+      "begin": "(?:\\\\<comment>|—|\\\\<\\^cancel>|⌦|\\\\<\\^marker>|✐)\\s*((?:\\\\<open>|‹))",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.begin.isabelle"
+        }
+      },
+      "end": "(?:\\\\<close>|›)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.isabelle"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#text-cartouche-body"
+        }
+      ]
+    },
+    "document": {
+      "begin": "((?<![\\w'.])(?:chapter|section|subsection|subsubsection|paragraph|subparagraph|text|txt|text_raw)(?![\\w']))\\s*(?:(\\(in\\s+(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧)|\\.(?=[A-Za-z\\\\]))*\\))\\s*)?((?:\\\\<open>|‹))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.document.isabelle"
+        },
+        "2": {
+          "name": "meta.target.isabelle"
+        },
+        "3": {
+          "name": "punctuation.definition.string.begin.isabelle"
+        }
+      },
+      "end": "(?:\\\\<close>|›)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.isabelle"
+        }
+      },
+      "contentName": "comment.block.documentation.isabelle",
+      "patterns": [
+        {
+          "include": "#text-cartouche-body"
+        }
+      ]
+    },
+    "text-cartouche-body": {
+      "patterns": [
+        {
+          "include": "#antiquotation"
+        },
+        {
+          "include": "#control-symbol"
+        },
+        {
+          "begin": "(?:\\\\<open>|‹)",
+          "end": "(?:\\\\<close>|›)",
+          "patterns": [
+            {
+              "include": "#text-cartouche-body"
+            }
+          ]
+        }
+      ]
+    },
+    "antiquotation": {
+      "begin": "(@\\{)((?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧))*)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.isabelle"
+        },
+        "2": {
+          "name": "entity.name.function.antiquotation.isabelle"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.isabelle"
+        }
+      },
+      "name": "meta.embedded.antiquotation.isabelle",
+      "patterns": [
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#term-cartouche"
+        }
+      ]
+    },
+    "ml": {
+      "begin": "((?<![\\w'.])(?:ML|ML_prf|ML_val|ML_command|ML_export|SML_export|SML_import|setup|local_setup|declaration|syntax_declaration|attribute_setup|method_setup|simproc_setup|parse_translation|print_translation|typed_print_translation|parse_ast_translation|print_ast_translation|oracle)(?![\\w']))\\s*((?:\\\\<open>|‹))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.ml.isabelle"
+        },
+        "2": {
+          "name": "punctuation.section.embedded.begin.isabelle"
+        }
+      },
+      "end": "(?:\\\\<close>|›)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.isabelle"
+        }
+      },
+      "contentName": "source.ml.embedded.isabelle",
+      "patterns": [
+        {
+          "include": "#ml-body"
+        }
+      ]
+    },
+    "ml-body": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#antiquotation"
+        },
+        {
+          "include": "#control-antiquotation"
+        },
+        {
+          "name": "string.quoted.double.ml.isabelle",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.isabelle"
+            }
+          ]
+        },
+        {
+          "name": "keyword.other.ml.isabelle",
+          "match": "(?<![\\w'.])(?:val|fun|let|in|end|local|structure|signature|struct|sig|open|if|then|else|case|of|fn|and|datatype|type|exception|raise|handle|andalso|orelse)(?![\\w'])"
+        },
+        {
+          "begin": "(?:\\\\<open>|‹)",
+          "end": "(?:\\\\<close>|›)",
+          "patterns": [
+            {
+              "include": "#ml-body"
+            }
+          ]
+        }
+      ]
+    },
+    "theory-header": {
+      "match": "((?<![\\w'.])(?:theory|locale|class|context|bundle|open_bundle|experiment)(?![\\w']))\\s+((?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧)|\\.(?=[A-Za-z\\\\]))*)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.theory.isabelle"
+        },
+        "2": {
+          "name": "entity.name.namespace.isabelle"
+        }
+      }
+    },
+    "theory-imports": {
+      "begin": "(?<![\\w'.])(?:imports)(?![\\w'])",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.control.theory.isabelle"
+        }
+      },
+      "end": "(?=(?<![\\w'.])(?:keywords|abbrevs|begin)(?![\\w']))",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "name": "string.quoted.double.isabelle",
+          "begin": "\"",
+          "end": "\"",
+          "contentName": "entity.name.namespace.isabelle"
+        },
+        {
+          "name": "entity.name.namespace.isabelle",
+          "match": "(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧)|\\.(?=[A-Za-z\\\\]))*"
+        }
+      ]
+    },
+    "fact-label": {
+      "match": "((?<![\\w'.])(?:have|show|hence|thus|assume|presume|obtain|define|note|consider|and|where|assumes|shows|obtains|defines|fixes|interpret)(?![\\w']))\\s+((?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧)|\\.(?=[A-Za-z\\\\]))*)(?=\\s*(?:\\[[^\\]]*\\])?\\s*:(?!:))",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        "2": {
+          "name": "entity.name.label.isabelle"
+        }
+      }
+    },
+    "named-command": {
+      "match": "((?<![\\w'.])(?:lemma|theorem|corollary|proposition|schematic_goal|lemmas|theorems|named_theorems|interpretation|global_interpretation|sublocale|definition|abbreviation|fun|function|primrec|primcorec|corec|partial_function|datatype|codatatype|nominal_datatype|record|typedef|type_synonym|typedecl|consts|axiomatization|inductive|inductive_set|coinductive|coinductive_set|lift_definition|quotient_type|quotient_definition|free_constructors|locale|class|context|bundle|open_bundle|instantiation|overloading|specification|method|experiment)(?![\\w']))\\s+(?:\\(\\s*(?:in|open)\\s+(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧)|\\.(?=[A-Za-z\\\\]))*\\s*\\)\\s*)?(?!(?<![\\w'.])(?:and|assumes|shows|fixes|obtains|where|for|is|if|in|at|defines|notes|constrains|overloaded|morphisms|binds|monos|rewrites|opening|when|structure|infix|infixl|infixr|output|pervasive|open|arbitrary|rule|premises|avoids|parametric|unchecked)(?![\\w']))((?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧)|\\.(?=[A-Za-z\\\\]))*)",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "#outer-command-name"
+            }
+          ]
+        },
+        "2": {
+          "name": "entity.name.function.isabelle"
+        }
+      }
+    },
+    "outer-command-name": {
+      "patterns": [
+        {
+          "name": "storage.type.definition.isabelle",
+          "match": "(?<![\\w'.])(?:definition|abbreviation|fun|function|primrec|primcorec|corec|partial_function|datatype|codatatype|nominal_datatype|record|typedef|type_synonym|typedecl|consts|axiomatization|inductive|inductive_set|coinductive|coinductive_set|lift_definition|quotient_type|quotient_definition|free_constructors|locale|class|context|bundle|open_bundle|instantiation|overloading|specification|method|experiment)(?![\\w'])"
+        },
+        {
+          "name": "keyword.other.command.isabelle",
+          "match": ".+"
+        }
+      ]
+    },
+    "proof-method": {
+      "begin": "(?<![\\w'.])(?:by|apply|apply_end|proof)(?![\\w'])",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.control.proof.isabelle"
+        }
+      },
+      "end": "$|(?=(?<![\\w'.])(?:qed|done|next|by)(?![\\w']))",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#formal-comment"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#term-cartouche"
+        },
+        {
+          "name": "keyword.control.proof.isabelle",
+          "match": "-(?=\\s|$)"
+        },
+        {
+          "include": "#method-body"
+        }
+      ]
+    },
+    "method-body": {
+      "patterns": [
+        {
+          "begin": "\\(",
+          "end": "\\)",
+          "patterns": [
+            {
+              "include": "#comment"
+            },
+            {
+              "include": "#string"
+            },
+            {
+              "include": "#term-cartouche"
+            },
+            {
+              "include": "#attributes"
+            },
+            {
+              "include": "#method-body"
+            }
+          ]
+        },
+        {
+          "name": "keyword.other.minor.isabelle",
+          "match": "(?<![\\w'.])(?:add|del|only|simp|intro|elim|dest|arbitrary|rule|taking|in)(?![\\w'])(?=\\s*:)"
+        },
+        {
+          "name": "support.function.method.isabelle",
+          "match": "(?<![\\w'.])(?:auto|simp|simp_all|blast|force|fastforce|fast|slowsimp|bestsimp|best|metis|meson|smt|argo|arith|linarith|presburger|algebra|order|iprover|clarsimp|clarify|safe|induct|induction|coinduct|coinduction|cases|induct_tac|case_tac|rule_tac|erule_tac|drule_tac|frule_tac|rename_tac|erule|drule|frule|intro|elim|subst|unfold|fold|insert|assumption|standard|eval|code_simp|normalization|unfold_locales|intro_classes|transfer|transfer_prover|lifting|descending|eventually_elim|measurable|sos|approximation|fact|this|rule|contradiction|succeed|fail|atomize|atomize_elim|nitpick|sorry)(?![\\w'])"
+        },
+        {
+          "name": "keyword.operator.method.isabelle",
+          "match": "[,;|?+]|\\[\\d*\\]"
+        },
+        {
+          "name": "variable.other.fact.isabelle",
+          "match": "(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧)|\\.(?=[A-Za-z\\\\]))*"
+        }
+      ]
+    },
+    "attributes": {
+      "begin": "\\[(?![|\\]])",
+      "end": "\\]",
+      "name": "meta.attribute.isabelle",
+      "patterns": [
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#term-cartouche"
+        },
+        {
+          "name": "entity.other.attribute-name.isabelle",
+          "match": "(?<=\\[|,)\\s*(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧)|\\.(?=[A-Za-z\\\\]))*"
+        },
+        {
+          "name": "keyword.other.minor.isabelle",
+          "match": "(?<![\\w'.])(?:of|OF|where|THEN|symmetric|rule_format|unfolded|folded|simplified|add|del)(?![\\w'])"
+        },
+        {
+          "name": "punctuation.separator.isabelle",
+          "match": ","
+        },
+        {
+          "include": "#inner-atoms"
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.isabelle",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.isabelle"
+        }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.isabelle"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#inner"
+        }
+      ]
+    },
+    "term-cartouche": {
+      "name": "string.other.cartouche.isabelle",
+      "begin": "(?:\\\\<open>|‹)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.isabelle"
+        }
+      },
+      "end": "(?:\\\\<close>|›)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.isabelle"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#formal-comment"
+        },
+        {
+          "begin": "(?:\\\\<open>|‹)",
+          "end": "(?:\\\\<close>|›)",
+          "patterns": [
+            {
+              "include": "#inner"
+            }
+          ]
+        },
+        {
+          "include": "#inner"
+        }
+      ]
+    },
+    "inner": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#formal-comment"
+        },
+        {
+          "include": "#control-antiquotation"
+        },
+        {
+          "name": "constant.character.escape.isabelle",
+          "match": "\\\\\""
+        },
+        {
+          "include": "#type-annotation"
+        },
+        {
+          "include": "#inner-atoms"
+        }
+      ]
+    },
+    "inner-atoms": {
+      "patterns": [
+        {
+          "name": "keyword.other.inner.isabelle",
+          "match": "(?<![\\w'.])(?:if|then|else|let|in|case|of|SOME|THE|ALL|EX|LEAST|GREATEST|Max|Min|Sup|Inf)(?![\\w'])"
+        },
+        {
+          "name": "constant.language.isabelle",
+          "match": "(?<![\\w'.])(?:True|False|undefined)(?![\\w'])"
+        },
+        {
+          "name": "keyword.operator.binder.isabelle",
+          "match": "\\\\<lambda>|λ|%(?=\\s*(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧))*|\\s*\\()"
+        },
+        {
+          "include": "#schematic-variable"
+        },
+        {
+          "include": "#type-variable"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "name": "keyword.operator.isabelle",
+          "match": "(?:\\\\<(?:longlonglongrightarrow|longlonglongleftarrow|longlongrightarrow|longleftrightarrow|Longleftrightarrow|longlongleftarrow|rightleftharpoons|rightharpoondown|downharpoonright|leftharpoondown|downharpoonleft|longrightarrow|Longrightarrow|leftrightarrow|Leftrightarrow|hookrightarrow|rightharpoonup|longleftarrow|Longleftarrow|hookleftarrow|leftharpoonup|upharpoonleft|greaterapprox|triangleright|triangleleft|Rrightarrow|restriction|bbb[AFPUW]|rightarrow|Lleftarrow|Rightarrow|longmapsto|tturnstile|TTurnstile|greatersim|lessapprox|sqsubseteq|sqsupseteq|interleave|Ztypecolon|leftarrow|Leftarrow|diamondop|turnstile|Turnstile|stileturn|plusminus|minusplus|triangleq|ointegral|midarrow|Midarrow|ggreater|subseteq|supseteq|sqsubset|sqsupset|setminus|parallel|Parallel|triangle|integral|Zproject|leadsto|nexists|diamond|lesssim|squnion|Squnion|sqinter|Sqinter|inverse|lambda|mapsto|updown|Updown|bottom|forall|exists|circle|subset|supset|propto|approx|preceq|succeq|sslash|bullet|otimes|Otimes|ominus|oslash|Coprod|Zpsurj|Zndres|Znrres|Zinbag|lless|notin|inter|Inter|union|Union|uplus|Uplus|noteq|doteq|simeq|asymp|smile|equiv|frown|times|unlhd|unrhd|oplus|Oplus|sharp|amalg|wrong|Zpinj|Zfinj|Zsurj|Zpfun|Zffun|Zdres|Zrres|Zsemi|Zhide|bool|real|down|Down|surd|cong|prec|succ|cdot|star|circ|odot|Odot|Prod|bind|then|Zinj|Zbij|Zcat|nat|top|and|And|not|box|sim|div|lhd|rhd|Sum|mho|up|Up|or|Or|le|ge|in)>|[¬¯±×÷λ‖⁀ℕℙℝ℧←-↕↝↠↣↦↩↪↼-⇃⇌⇐-⇕⇚⇛⇠⇢⇸⇻∀∃∄∈∉∏-∑∓∖∘-√∝∥∧-∫∮∼≀≃≅≈≍≐≜≠≡≤≥≪≫≲≳≺-≽⊂⊃⊆⊇⊎-⊙⊢-⊥⊨⊩⊫⊲-⊵⋀-⋆⋿⌢⌣─═□△▷▹◁◃◇○♯⟵-⟺⟼⤀⤎⤏⤔-⤖⤜⦂⧹⨀-⨂⨄-⨆⨟⨡⨿⩤⩥⪅⪆⪢⫴⫽𝔸𝔹𝔽𝕌𝕎])"
+        },
+        {
+          "name": "punctuation.isabelle",
+          "match": "(?:\\\\<(?:guillemotright|guillemotleft|llangle|rrangle|langle|rangle|lfloor|rfloor|lbrakk|rbrakk|lbrace|rbrace|hyphen|Zprime|Colon|lceil|rceil|lparr|rparr|lblot|rblot|cdots|sqdot|Zcomp|Zspot|bbar|dots|bar)>|[¦«·»‐…′∷⋯⌈-⌋⟦-⟫⦁⦃⦄⦇-⦊⨾⫿])"
+        },
+        {
+          "name": "keyword.operator.isabelle",
+          "match": "-->|<-->|==>|=>|\\\\<\\^sub>|\\\\<\\^sup>|<->|->|<=|>=|~=|!=|[=<>&|~!+*/^@#-]+"
+        },
+        {
+          "name": "variable.other.isabelle",
+          "match": "(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧)|\\.(?=[A-Za-z\\\\]))*"
+        },
+        {
+          "include": "#control-symbol"
+        }
+      ]
+    },
+    "type-annotation": {
+      "begin": "(::|(?:\\\\<(?:Colon)>|[∷]))",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.operator.type.isabelle"
+        }
+      },
+      "end": "(?=[),\\]\"}]|(?:\\\\<close>|›)|\\s(?:(?:\\\\<(?:Longrightarrow|longrightarrow|noteq|and|or|in)>|[∈∧∨≠⟶⟹])|[=<>&|]|-->|==>))|(?=\\.\\s)",
+      "patterns": [
+        {
+          "name": "support.type.isabelle",
+          "match": "(?<![\\w'.])(?:bool|nat|int|rat|real|complex|list|set|option|prop|fun|unit|prod|sum|string|char|multiset)(?![\\w'])"
+        },
+        {
+          "include": "#type-variable"
+        },
+        {
+          "name": "keyword.operator.type.isabelle",
+          "match": "=>|(?:\\\\<(?:Rightarrow|times)>|[×⇒])|\\*"
+        },
+        {
+          "name": "entity.name.type.isabelle",
+          "match": "(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧)|\\.(?=[A-Za-z\\\\]))*"
+        },
+        {
+          "begin": "\\(",
+          "end": "\\)",
+          "patterns": [
+            {
+              "include": "#type-annotation-body"
+            }
+          ]
+        }
+      ]
+    },
+    "outer-type": {
+      "begin": "(::)\\s*(?:(\")|((?:\\\\<open>|‹)))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.type.isabelle"
+        },
+        "2": {
+          "name": "punctuation.definition.string.begin.isabelle"
+        },
+        "3": {
+          "name": "punctuation.definition.string.begin.isabelle"
+        }
+      },
+      "end": "\"|(?:\\\\<close>|›)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.isabelle"
+        }
+      },
+      "contentName": "string.quoted.double.isabelle meta.type.isabelle",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#type-annotation-body"
+        }
+      ]
+    },
+    "outer-bare-type": {
+      "match": "(::)\\s*(?:((?<![\\w'.])(?:bool|nat|int|rat|real|complex|list|set|option|prop|fun|unit|prod|sum|string|char|multiset)(?![\\w']))|((?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧)|\\.(?=[A-Za-z\\\\]))*))",
+      "captures": {
+        "1": {
+          "name": "keyword.operator.type.isabelle"
+        },
+        "2": {
+          "name": "support.type.isabelle"
+        },
+        "3": {
+          "name": "entity.name.type.isabelle"
+        }
+      }
+    },
+    "schematic-variable": {
+      "name": "variable.other.schematic.isabelle",
+      "match": "\\?(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧))*(?:\\.\\d+)?"
+    },
+    "type-annotation-body": {
+      "patterns": [
+        {
+          "name": "support.type.isabelle",
+          "match": "(?<![\\w'.])(?:bool|nat|int|rat|real|complex|list|set|option|prop|fun|unit|prod|sum|string|char|multiset)(?![\\w'])"
+        },
+        {
+          "include": "#type-variable"
+        },
+        {
+          "name": "keyword.operator.type.isabelle",
+          "match": "=>|(?:\\\\<(?:Rightarrow|times)>|[×⇒])|\\*"
+        },
+        {
+          "name": "entity.name.type.isabelle",
+          "match": "(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧)|\\.(?=[A-Za-z\\\\]))*"
+        },
+        {
+          "begin": "\\(",
+          "end": "\\)",
+          "patterns": [
+            {
+              "include": "#type-annotation-body"
+            }
+          ]
+        }
+      ]
+    },
+    "control-antiquotation": {
+      "begin": "(\\\\<\\^(?:term|typ|prop|const|const_name|type_name|class|thm|text|theory|locale|binding|method|cterm|ctyp|cprop|syntax_const|keyword|command_keyword|named_theorems|context|here|make_string|print|assert|tvar|var|Const|Const_|Const_fn|Type|Type_fn|instantiate)>|❙)\\s*((?:\\\\<open>|‹))",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.function.antiquotation.isabelle"
+        },
+        "2": {
+          "name": "punctuation.section.embedded.begin.isabelle"
+        }
+      },
+      "end": "(?:\\\\<close>|›)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.isabelle"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#inner"
+        }
+      ]
+    },
+    "control-symbol": {
+      "name": "support.function.control.isabelle",
+      "match": "\\\\<\\^[A-Za-z][A-Za-z0-9_]*>"
+    },
+    "type-variable": {
+      "name": "variable.other.type.isabelle",
+      "match": "\\?*'(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))(?:(?:[A-Za-z]|(?:\\\\<(?:bbb[AD-MOPS-Y]|[A-Za-z]|epsilon|upsilon|Upsilon|complex|Lambda|alpha|gamma|delta|theta|kappa|sigma|omega|Gamma|Delta|Theta|Sigma|Omega|beta|zeta|iota|bool|real|eta|rho|tau|phi|chi|psi|Phi|Psi|nat|rat|int|AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|Pi|QQ|RR|SS|TT|UU|VV|WW|XX|Xi|YY|ZZ|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|mu|nn|nu|oo|pp|pi|qq|rr|ss|tt|uu|vv|ww|xx|xi|yy|zz)>|[ΓΔΘΛΞΠΣΥΦΨΩα-κμ-ξπρσ-ωℂℋ-ℍℐ-ℒℕℙ-ℝℤℨℬℭℰℱℳ𝒜𝒞𝒟𝒢𝒥𝒦𝒩-𝒬𝒮-𝒵𝔄𝔅𝔇-𝔊𝔍-𝔔𝔖-𝔜𝔞-𝔹𝔻-𝔾𝕀-𝕄𝕆𝕊-𝕐𝖺-𝗓]))|(?:\\\\<(?:threequarters|onequarter|onehalf|three|seven|eight|zero|four|five|nine|one|two|six)>|[¼-¾𝟬-𝟵])|[0-9_']|(?:\\\\<\\^(?:sub|sup)>|⇩|⇧))*"
+    },
+    "number": {
+      "name": "constant.numeric.isabelle",
+      "match": "(?<![\\w'.])(?:0x[0-9A-Fa-f]+|\\d+(?:\\.\\d+)?)(?![\\w'])"
+    },
+    "symbol": {
+      "patterns": [
+        {
+          "name": "keyword.operator.isabelle",
+          "match": "(?:\\\\<(?:longlonglongrightarrow|longlonglongleftarrow|longlongrightarrow|longleftrightarrow|Longleftrightarrow|longlongleftarrow|rightleftharpoons|rightharpoondown|downharpoonright|leftharpoondown|downharpoonleft|longrightarrow|Longrightarrow|leftrightarrow|Leftrightarrow|hookrightarrow|rightharpoonup|longleftarrow|Longleftarrow|hookleftarrow|leftharpoonup|upharpoonleft|greaterapprox|triangleright|triangleleft|Rrightarrow|restriction|bbb[AFPUW]|rightarrow|Lleftarrow|Rightarrow|longmapsto|tturnstile|TTurnstile|greatersim|lessapprox|sqsubseteq|sqsupseteq|interleave|Ztypecolon|leftarrow|Leftarrow|diamondop|turnstile|Turnstile|stileturn|plusminus|minusplus|triangleq|ointegral|midarrow|Midarrow|ggreater|subseteq|supseteq|sqsubset|sqsupset|setminus|parallel|Parallel|triangle|integral|Zproject|leadsto|nexists|diamond|lesssim|squnion|Squnion|sqinter|Sqinter|inverse|lambda|mapsto|updown|Updown|bottom|forall|exists|circle|subset|supset|propto|approx|preceq|succeq|sslash|bullet|otimes|Otimes|ominus|oslash|Coprod|Zpsurj|Zndres|Znrres|Zinbag|lless|notin|inter|Inter|union|Union|uplus|Uplus|noteq|doteq|simeq|asymp|smile|equiv|frown|times|unlhd|unrhd|oplus|Oplus|sharp|amalg|wrong|Zpinj|Zfinj|Zsurj|Zpfun|Zffun|Zdres|Zrres|Zsemi|Zhide|bool|real|down|Down|surd|cong|prec|succ|cdot|star|circ|odot|Odot|Prod|bind|then|Zinj|Zbij|Zcat|nat|top|and|And|not|box|sim|div|lhd|rhd|Sum|mho|up|Up|or|Or|le|ge|in)>|[¬¯±×÷λ‖⁀ℕℙℝ℧←-↕↝↠↣↦↩↪↼-⇃⇌⇐-⇕⇚⇛⇠⇢⇸⇻∀∃∄∈∉∏-∑∓∖∘-√∝∥∧-∫∮∼≀≃≅≈≍≐≜≠≡≤≥≪≫≲≳≺-≽⊂⊃⊆⊇⊎-⊙⊢-⊥⊨⊩⊫⊲-⊵⋀-⋆⋿⌢⌣─═□△▷▹◁◃◇○♯⟵-⟺⟼⤀⤎⤏⤔-⤖⤜⦂⧹⨀-⨂⨄-⨆⨟⨡⨿⩤⩥⪅⪆⪢⫴⫽𝔸𝔹𝔽𝕌𝕎])"
+        },
+        {
+          "name": "punctuation.isabelle",
+          "match": "(?:\\\\<(?:guillemotright|guillemotleft|llangle|rrangle|langle|rangle|lfloor|rfloor|lbrakk|rbrakk|lbrace|rbrace|hyphen|Zprime|Colon|lceil|rceil|lparr|rparr|lblot|rblot|cdots|sqdot|Zcomp|Zspot|bbar|dots|bar)>|[¦«·»‐…′∷⋯⌈-⌋⟦-⟫⦁⦃⦄⦇-⦊⨾⫿])"
+        }
+      ]
+    }
+  }
+}

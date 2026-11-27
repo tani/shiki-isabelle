@@ -1,0 +1,43 @@
+{
+  "name": "shiki-isabelle",
+  "version": "1.0.0",
+  "description": "Isabelle/HOL syntax highlighting and Unicode symbol rendering for Shiki",
+  "keywords": [
+    "isabelle",
+    "shiki",
+    "syntax-highlighting",
+    "textmate-grammar"
+  ],
+  "license": "BSD-3-Clause",
+  "author": "Masaya Taniguchi",
+  "files": [
+    "src",
+    "NOTICE",
+    "syntaxes"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./symbols": "./src/symbols.js",
+    "./tmLanguage.json": "./syntaxes/isabelle.tmLanguage.json"
+  },
+  "scripts": {
+    "test": "vp test",
+    "typecheck": "vp check --no-fmt --no-lint",
+    "check": "vp check && vp test",
+    "generate:symbols": "node scripts/generate-symbols.js",
+    "lint": "vp lint",
+    "format": "vp fmt",
+    "build:grammar": "node scripts/build-grammar.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "shiki": "^4.6.0",
+    "vite-plus": "^1.8.0"
+  },
+  "peerDependencies": {
+    "shiki": ">=3"
+  }
+}
